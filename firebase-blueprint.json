@@ -1,0 +1,31 @@
+{
+  "entities": {
+    "Stock": {
+      "title": "Stock",
+      "description": "A stock being tracked for AVWAP pullbacks",
+      "type": "object",
+      "properties": {
+        "symbol": { "type": "string", "description": "Stock symbol" },
+        "price": { "type": "number", "description": "Current price" },
+        "avwap": { "type": "number", "description": "Anchored VWAP value" },
+        "trend": { "type": "string", "enum": ["UP", "DOWN", "SIDEWAYS"] },
+        "pullback": { "type": "boolean", "description": "Whether price is in pullback zone" }
+      },
+      "required": ["symbol", "price", "avwap", "trend"]
+    },
+    "Trade": {
+      "title": "Trade",
+      "description": "A trade executed by the system",
+      "type": "object",
+      "properties": {
+        "symbol": { "type": "string" },
+        "type": { "type": "string", "enum": ["BUY", "SELL"] },
+        "entryPrice": { "type": "number" },
+        "exitPrice": { "type": "number" },
+        "timestamp": { "type": "string", "format": "date-time" },
+        "profit": { "type": "number" }
+      },
+      "required": ["symbol", "type", "entryPrice", "timestamp"]
+    }
+  }
+}

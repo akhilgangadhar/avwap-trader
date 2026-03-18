@@ -1,0 +1,5 @@
+{
+  "name": "Kite AVWAP Trader",
+  "description": "A professional trading dashboard for Anchored VWAP strategies, featuring a stock scanner, backtesting engine, and Zerodha Kite integration.",
+  "requestFramePermissions": []
+}
